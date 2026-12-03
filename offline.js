@@ -76,7 +76,8 @@ async function forgetStale(){ if(!hasCaches) return; const m=await manifest(); i
   const c=await caches.open(CACHE); for(const req of await c.keys()){ const u=new URL(req.url); if(u.origin!==location.origin) continue; const k=u.pathname+u.search; if(!keep.has(k)) await c.delete(req); } }
 /* a match in progress on this device for that game (its saved resume slot) */
 function matchOpen(slug){ try{ const g=JSON.parse(localStorage.getItem('zf-match-v1')||'{}'); const id=((window.ZF&&ZF.GAMES)||[]).find(x=>x.slug===slug); if(id&&g[id.id]) return true;
-  const t=JSON.parse(localStorage.getItem('ttt-saved-v1')||'{}'); if(slug==='nim'&&t.nim) return true; if(slug==='chomp'&&t.chomp) return true; }catch(e){} return false; }
+  const t=JSON.parse(localStorage.getItem('ttt-saved-v1')||'{}'); if(slug==='nim'&&t.nim) return true; if(slug==='chomp'&&t.chomp) return true;
+  if(slug==='recursive-tic-tac-toe'&&localStorage.getItem('zf-ult-match-v1')) return true; }catch(e){} return false; }
 /* bring saved games up to the current version, quietly, only for games with no unfinished match, and only online */
 async function refreshIfIdle(){ if(!canSW||!hasCaches||navigator.onLine===false||busy) return; const m=await manifest(); if(!m) return; const s=savedMap();
   const stale=Object.keys(s).filter(k=>s[k].v!==m.version&&m.games[k]&&!matchOpen(k)); if(!stale.length) return;

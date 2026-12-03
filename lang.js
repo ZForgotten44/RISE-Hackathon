@@ -145,7 +145,7 @@ const ATTRS=['aria-label','title','placeholder','data-tip','alt'];
 const COMMON=[['^(\\d+) · (.+)$','$1 · $2'],['^(.+?) · (.+)$','$1 · $2']];
 /* a pattern only applies when every captured part is a number, a game name, or itself translatable, so a sentence
    that merely starts with "About " or ends with " rules" is never half-translated */
-const NAMES=new Set(['morabaraba','chaupar','dasapada','patolli','bao gold','the gold coin','cacao','chomp','pingala’s piles','nim','maya wheels','pentago','kolam','notakto','viloma','toot & otto','sona','sim','recursive tic-tac-toe']);
+const NAMES=new Set(['morabaraba','chaupar','dasapada','patolli','bao gold','the gold coin','cacao','chomp','pingala’s piles','nim','maya wheels','pentago','kolam','notakto','viloma','toot & otto','sona','sim','recursive tic-tac-toe','3d tic-tac-toe']);
 const partOK=v=>/^[\d\s.,–-]+$/.test(v)||NAMES.has(v.toLowerCase())||lookup(v)!=null;
 const fill=(tpl,m)=>tpl.replace(/\$(\d)/g,(_,k)=>{ const v=m[+k]||''; const t=/^[\d\s.,–-]+$/.test(v)||NAMES.has(v.toLowerCase())?null:lookup(v); return t==null?v:t; });
 function lookup(k,noPat){ if(!pack) return null; const d=pack.d; if(Object.prototype.hasOwnProperty.call(d,k)) return d[k];
