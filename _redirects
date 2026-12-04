@@ -1,2 +1,7 @@
 # Renamed games and retired pages keep their old addresses (written by tools/build-routes.js)
-
+/pentago /arcade 301
+/pentago/ /arcade 301
+/notakto /arcade 301
+/notakto/ /arcade 301
+/toot-otto /arcade 301
+/toot-otto/ /arcade 301

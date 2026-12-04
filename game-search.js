@@ -24,7 +24,7 @@ function render(){ const q=input.value.trim(); clear.hidden=!q;
   shown=Math.min(res.length,wide?8:3); act=res.length?0:-1;
   list.innerHTML=res.slice(0,shown).map((r,i)=>{ const g=r.g; return `<li role="presentation"><a role="option" id="gsOpt${i}" class="gs-opt" href="${esc(g.link)}" aria-selected="${i===act}"><span class="gs-name">${esc(g.name)}</span><span class="gs-meta">${esc(g.players)} · ${esc(ZF.catLabel(g))}</span></a></li>`; }).join('');
   more.hidden=res.length<=shown; if(!more.hidden) more.textContent=`Show ${Math.min(res.length,8)-shown} more`;
-  empty.hidden=!!res.length; if(!res.length) empty.innerHTML=`No game matches “${esc(q)}”. Try a name like Nim or Pentago, or <a href="/arcade">browse all games ↗</a>`;
+  empty.hidden=!!res.length; if(!res.length) empty.innerHTML=`No game matches “${esc(q)}”. Try a name like Nim or Chaupar, or <a href="/arcade">browse all games ↗</a>`;
   pop.hidden=false; input.setAttribute('aria-expanded','true'); mark(); }
 function mark(){ list.querySelectorAll('.gs-opt').forEach((a,i)=>a.setAttribute('aria-selected',String(i===act)));
   if(act>=0) input.setAttribute('aria-activedescendant','gsOpt'+act); else input.removeAttribute('aria-activedescendant'); }

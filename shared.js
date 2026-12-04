@@ -266,9 +266,6 @@ const GAMES=[
  {id:'cube',name:'3D Tic-Tac-Toe',rule:'Three in a line anywhere in a 3×3×3 cube.',meta:'1–2 players · cube or flat view',slug:'3d-tic-tac-toe',link:'/3d-tic-tac-toe',art:ART.cube()},
  {id:'chomp',name:'Cacao',aka:'Chomp',rule:'Bite a tile and everything below-left of it. The corner is poison.',meta:'1–2 players · exact solver',slug:'chomp',link:'/chomp',art:ART.chomp()},
  {id:'nim',name:'Pingala’s Piles',aka:'Nim',rule:'Take any number from one pile. Last token wins, or loses.',meta:'1–2 players · normal & misère',slug:'nim',link:'/nim',art:ART.nim()},
- {id:'pentago',name:'Maya Wheels',aka:'Pentago',rule:'Place a marble, then twist a quadrant. Five in a row wins.',meta:'1–2 players · three difficulty levels',slug:'pentago',link:'/pentago',art:ART.pentago()},
- {id:'notakto',name:'Kolam',aka:'Notakto',rule:'Both players place X. Close the last open board and you lose.',meta:'1–2 players · perfect play on 1 or 3 boards',slug:'notakto',link:'/notakto',art:ART.notakto()},
- {id:'toot',name:'Viloma',aka:'TOOT & OTTO',rule:'Drop a T or an O. Spell your word, but your opponent wins if you spell theirs.',meta:'1–2 players · searches four moves ahead',slug:'toot-otto',link:'/toot-otto',art:ART.toot()},
  {id:'sim',name:'Sona',aka:'Sim',rule:'Claim edges between six dots. Complete a triangle of your own and you lose.',meta:'1–2 players · exact endgame',slug:'sim',link:'/sim',art:ART.sim()},
  /* heritage games: rules from their own traditions and sources (Dasapada and Patolli rebuilt, with each rule tagged) */
  {id:'morabaraba',name:'Morabaraba',rule:'Line up three cows to make a mill, then shoot one of theirs.',meta:'1–2 players · Southern Africa',slug:'morabaraba',link:'/morabaraba',art:ART.heritage('morabaraba')},
@@ -286,7 +283,7 @@ const CREDIT={
  'gold-coin':{url:'https://www.infinitelymore.xyz/p/gold-coin-game',title:'The Gold Coin'}};
 /* games with a real, working "online friend" room (see each game's own online-*.js adapter). Their card's label
    row says Online, with a green dot. Keep this in sync with each register()'s own online() hook. */
-const ONLINE_IDS=new Set(['c4','nim','gold','sim','pentago','toot','domineering','notakto','ult','pond','trap','tail']);
+const ONLINE_IDS=new Set(['c4','nim','gold','sim','domineering','ult','pond','trap','tail']);
 /* party games run in a shared room too; their label says Party, with a muted purple dot, and nothing else is stacked on it */
 const PARTY_IDS=new Set(['quack','explain','duckoff','wrongpond','normal','court','mafia']);
 function creditHTML(slug,full){ const c=CREDIT[slug]; if(!c) return ''; const a=`<a href="${AUTHOR.url}" target="_blank" rel="noopener noreferrer">${AUTHOR.name}</a>`, im=`<a class="cr-go" href="${c.url}" target="_blank" rel="noopener noreferrer" title="${c.title}"><i>Infinitely More</i> ↗</a>`;

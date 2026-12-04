@@ -84,52 +84,6 @@ root.ZF_ORIGINS={
       {title:'Bao (game)', url:'https://en.wikipedia.org/wiki/Bao_(game)', publisher:'Wikipedia'}
     ]}
   },
-  'pentago':{
-    snippets:["The Maya ran time on interlocking wheels.", "Two calendars that line up only once every 52 years.", "The Maya used a true zero, centuries before Europe had one.", "Don’t play the board you see. Play the board after the twist."],
-    where:{ published:true,
-      places:[{label:'Mexico and Guatemala', community:'Maya astronomers and daykeepers (ajq’ij)'}],
-      intro:[
-        'The Maya ran the clock on wheels. A 260-day count and a 365-day year spun together and lined up only once every 52 years. To handle numbers that big, the Maya used a true zero, one of very few civilisations ever to invent it, centuries before Europe had it. Daykeepers still keep the 260-day count today.',
-        'In Pentago every move spins a quarter of the board. Do not play the board you see; play the board after the turn. Pentago was designed by Tomas Flodén in Sweden (2005).'
-      ],
-      uncertain:'Pentago has no Maya origin. The link is the idea of turning, interlocking cycles.'
-    },
-    sources:{ published:true, links:[
-      {title:'Maya calendar', url:'https://en.wikipedia.org/wiki/Maya_calendar', publisher:'Wikipedia'},
-      {title:'Maya numerals', url:'https://en.wikipedia.org/wiki/Maya_numerals', publisher:'Wikipedia'},
-      {title:'Pentago', url:'https://en.wikipedia.org/wiki/Pentago', publisher:'Wikipedia'}
-    ]}
-  },
-  'notakto':{
-    snippets:["Every dawn in Tamil Nadu, millions of doorsteps get a kolam.", "Rice-flour dots wrapped in loops: daily geometry, mother to daughter.", "Computer scientists study kolam to see how rules make patterns.", "Here you both draw X, and the last line of three loses."],
-    where:{ published:true,
-      places:[{label:'Tamil Nadu, South India', community:'Kolam artists, mostly women'}],
-      intro:[
-        'Maths on the doorstep, every morning. Every dawn in Tamil Nadu, millions of women draw a kolam: a grid of rice-flour dots wrapped in symmetrical loops, gone by nightfall and redrawn the next day. It is daily geometry training passed from mother to daughter, and computer scientists in Chennai have used it to study how rules generate patterns.',
-        'Notakto is played on dot grids too, with a twist: you both draw the same X, and whoever makes the last line of three loses. It was named and solved by Thane Plambeck and Greg Whitehead in the 2010s.'
-      ],
-      uncertain:'Notakto does not come from kolam. The link is planning on a grid of dots.'
-    },
-    sources:{ published:true, links:[
-      {title:'Kolam', url:'https://en.wikipedia.org/wiki/Kolam', publisher:'Wikipedia', note:'See Gift Siromoney et al. on kolam array grammars (1970s).'},
-      {title:'Notakto', url:'https://en.wikipedia.org/wiki/Notakto', publisher:'Wikipedia'}
-    ]}
-  },
-  'toot-otto':{
-    snippets:["Vedic reciters kept texts perfect for 3,000 years without writing.", "They chanted forwards, then backwards, so no slip could hide.", "One Sanskrit poem tells one epic forwards and another backwards.", "TOOT and OTTO read both ways. Read every gap from both sides."],
-    where:{ published:true,
-      places:[{label:'India', community:'Vedic reciters and Sanskrit poets'}],
-      intro:[
-        'Chanting backwards to beat time. To keep a text perfect for 3,000 years without writing it down, Vedic reciters chanted it forwards, then backwards, then in pairs and loops, so a single wrong syllable stuck out at once. UNESCO lists Vedic chanting as world heritage. One Sanskrit poem, the Rāghavayādavīyam (c. 1650), tells one epic forwards and another backwards.',
-        'TOOT and OTTO read both ways too, so read every gap from both sides. Toot and Otto is a modern Connect-Four-style letter game.'
-      ],
-      uncertain:'Toot and Otto has no Indian origin. The link is reading language in both directions.'
-    },
-    sources:{ published:true, links:[
-      {title:'Vedic chanting', url:'https://en.wikipedia.org/wiki/Vedic_chant', publisher:'Wikipedia'},
-      {title:'Rāghavayādavīyam', url:'https://en.wikipedia.org/wiki/Raghavayadaviyam', publisher:'Wikipedia'}
-    ]}
-  },
   'chomp':{
     snippets:["Before it was candy, chocolate was cash.", "In Aztec markets, cacao beans worked as small change.", "In 1545 a turkey cost 100 beans, and forgers filled beans with clay.", "Maths proves the first player can always win this bar."],
     where:{ published:true,

@@ -20,4 +20,4 @@ http.createServer((req,res)=>{
     res.writeHead(206,{'Content-Type':type,'Content-Range':`bytes ${start}-${end}/${st.size}`,'Accept-Ranges':'bytes','Content-Length':end-start+1,'Cache-Control':'no-store'});
     return fs.createReadStream(hit,{start,end}).pipe(res); }
   res.writeHead(200,{'Content-Type':type,'Accept-Ranges':'bytes','Content-Length':st.size,'Cache-Control':'no-store'}); fs.createReadStream(hit).pipe(res);
-}).listen(port,()=>console.log(`Z Forgotten Games preview: http://localhost:${port}/   (arcade: /arcade, games: /nim /pentago /toot-otto …)`));
+}).listen(port,()=>console.log(`Z Forgotten Games preview: http://localhost:${port}/   (arcade: /arcade, games: /nim /chaupar /sim …)`));

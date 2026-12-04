@@ -120,7 +120,7 @@ const EXPLORE={
   chomp:(host,c)=>window.ZFEntry&&ZFEntry.mount('chomp',host,{get:()=>({len:c.len||[5,5,5,5],C:c.C||5})}),
   'recursive-tic-tac-toe':host=>window.ZFEntry&&ZFEntry.mount('ult',host),
 };
-['gold-coin:gold','pentago:pentago','notakto:notakto','toot-otto:toot','sim:sim'].forEach(x=>{ const [slug,id]=x.split(':');
+['gold-coin:gold','sim:sim'].forEach(x=>{ const [slug,id]=x.split(':');
   EXPLORE[slug]=(host,c)=>{ const d=window.ZFX&&ZFX.def(id); const f=d&&(d.entryDemo||d.demo); if(f) f(host,Object.assign({mode:'play',opp:'2p'},d.defaults||{},c.opt||{})); }; });
 function wireExplore(d){ body.querySelectorAll('.zo-explore').forEach(b=>b.addEventListener('click',()=>{ const i=+b.dataset.ex, v=d.play.variants[i], box=document.getElementById('zoMini'+i); const on=b.getAttribute('aria-expanded')!=='true';
   b.setAttribute('aria-expanded',String(on)); b.textContent=on?'Hide this board':'Explore this board'; box.hidden=!on;
