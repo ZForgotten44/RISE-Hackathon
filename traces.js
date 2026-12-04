@@ -54,13 +54,9 @@ const T={
  /* quarto: the live game's own pieces (ZART.qPiece), not a lookalike drawing */
  'quarto':{A:svg(ZART.qPiece(9,10,26,1.9)+ZART.qPiece(6,132,84,1.55)),B:svg(ZART.qPiece(3,70,64,1.7))},
  'sim':{A:svg(`<path d="M56 182H184M56 182L120 68" ${S(9)}/><path class="tblink" d="M184 182L120 68" ${S(7,' stroke-dasharray="1 16"')}/><g fill="var(--tbg,#000)" ${S(8)}><circle cx="56" cy="182" r="15"/><circle cx="184" cy="182" r="15"/><circle cx="120" cy="68" r="15"/></g>`),B:svg(`<path d="M50 60L190 180" ${S(6,' stroke-dasharray="1 15"')}/><g fill="var(--tbg,#000)" ${S(8)}><circle cx="50" cy="60" r="15"/><circle cx="190" cy="180" r="15"/></g>`)},
- 'pentago':{A:svg(quadrant(34,34,42,[[0,0]])),B:svg(quadrant(58,58,34,[[1,2]]))},
  'domineering':{A:svg(domT(34,30,true)+domT(96,132,false)),B:svg(domT(90,62,true))},
  /* connect four: a corner of the board with its round openings, and a piece mid-drop */
  'connect-four':{A:svg(`<rect x="20" y="40" width="250" height="220" rx="22" ${S(8)}/>`+[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<circle cx="${62+c*56}" cy="${82+r*52}" r="19" ${S(5)}/>`).join('')).join('')+`<circle cx="118" cy="186" r="19" fill="currentColor"/><circle cx="174" cy="186" r="19" fill="currentColor"/>`),B:svg(`<circle cx="120" cy="70" r="40" fill="currentColor"/><path d="M120 128V200M96 176l24 24 24-24" ${S(9)}/>`)},
- 'toot-otto':{A:svg(`<circle cx="70" cy="120" r="54" ${S(8)}/><path d="M46 96H94M70 96V148" ${S(13)}/><circle cx="174" cy="120" r="54" ${S(8)}/><circle cx="174" cy="120" r="22" ${S(13)}/>`),B:svg(`<circle cx="120" cy="120" r="70" ${S(9)}/><path d="M86 90H154M120 90V160" ${S(17)}/>`)},
- /* notakto: one clean 3x3, cropped at the edge, a few centred X — never an O, never a nested board */
- 'notakto':{A:svg(grid3(-40,20,200,5,0)+xmark(60,120,17,8)+xmark(127,53,17,8)),B:svg(grid3(60,50,160,5,0)+xmark(140,130,20,9))},
  'crowded-room':{A:svg([[24,26],[80,26],[136,26],[24,82],[80,82]].map(([x,y])=>`<rect x="${x}" y="${y}" width="44" height="44" rx="13" ${S(6)}/>`).join('')+person(176,150,1.35)+`<path d="M116 218C136 210 150 206 160 196" ${S(4,' stroke-dasharray="2 11"')}/>`),B:svg(`<rect x="34" y="60" width="52" height="52" rx="15" ${S(6)}/><rect x="98" y="60" width="52" height="52" rx="15" ${S(6)}/>`+person(150,170,1.2))},
  'last-message':{A:svg(env(20,52,128,88)+`<path d="M160 126C176 108 190 128 200 112" ${S(6,' stroke-dasharray="11 13"')}/><path d="M214 108l16 -8M214 120l16 8" ${S(6)}/><path d="M60 186C82 170 94 196 116 180" ${S(6,' stroke-dasharray="11 13"')}/>`),B:svg(env(40,84,150,102))},
  /* the gold coin: one large, softly faded gold coin and a couple of small pennies, cropped at a corner — no slot boxes */

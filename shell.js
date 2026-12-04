@@ -802,9 +802,9 @@ addEventListener('resize',()=>setTimeout(drawTrace,120)); addEventListener('pops
 if(window.ZFSideDuck){
   const BOOK=ZFSideDuck.BOOK, slug=location.pathname.replace(/^\/+|\/+$/g,'').split('/')[0];
   const OWN={'3d-tic-tac-toe':'Three dimensions. Same questionable decisions.','recursive-tic-tac-toe':'A board inside a board. I’ve stopped asking.','4x4-tic-tac-toe':'Four in a row. One more than I can manage.',
-    nim:'Piles of tokens. Piles of decisions.',chomp:'I hear the corner square tastes awful.',domineering:'Vertical or horizontal. I’m mostly round.',pentago:'Place, then twist. Like a duck dance.',
+    nim:'Piles of tokens. Piles of decisions.',chomp:'I hear the corner square tastes awful.',domineering:'Vertical or horizontal. I’m mostly round.',
     'gold-coin':'I’d take the gold. I don’t have hands.',sim:'Six dots. Lots of lines. No pressure.',quarto:'You choose their piece. They choose yours. Very polite.',
-    notakto:'Everyone plays X. Nobody plays nice.','connect-four':'Four in a row. Ducks only need one.','toot-otto':'TOOT, OTTO. I only spell QUACK.'};
+    'connect-four':'Four in a row. Ducks only need one.'};
   /* a small, curated pool: a few lines per moment, each said at most once a visit, some with a real link or a "Show me"
      that does the thing. Links are ordinary links; the bubble around them never navigates. */
   /* on a game's pages the duck talks about this game only: no story or About links here (those belong to the homepage) */

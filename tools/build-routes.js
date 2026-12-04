@@ -58,6 +58,6 @@ GAMES.forEach(([slug,name,desc])=>write(slug+'/index.html',gamePage(slug,name,de
 const MOVED=[];
 MOVED.forEach(([from,to])=>write(from+'/index.html',`<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>Moved · Z Forgotten Games</title><meta name="robots" content="noindex"><link rel="canonical" href="https://zfgames.org/${to}"><meta http-equiv="refresh" content="0; url=/${to}"><script>location.replace('/${to}'+location.search+location.hash)</script></head><body><p>This game moved to <a href="/${to}">/${to}</a>.</p></body></html>\n`));
 /* retired addresses that were never a game: the old party hub became cards in All Games */
-const RETIRED=[];
+const RETIRED=[['pentago','arcade'],['notakto','arcade'],['toot-otto','arcade']];
 fs.writeFileSync(path.join(root,'_redirects'),'# Renamed games and retired pages keep their old addresses (written by tools/build-routes.js)\n'+MOVED.concat(RETIRED).map(([a,b])=>`/${a} /${b} 301\n/${a}/ /${b} 301`).join('\n')+'\n');
 console.log(out.length+' pages written: '+out.join(', '));

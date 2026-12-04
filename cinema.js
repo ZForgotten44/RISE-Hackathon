@@ -326,66 +326,6 @@ sim:{ score:'mbira', scenes:[
     s+=D('M414 228 L414 238 L510 238 L510 228','gd',2,.6)+D('M270 228 L270 238 L318 238 L318 228','',2.5,.6);
     return s+TX(320,130,'TAKE FROM THE LEFT, OR SLIDE A COIN LEFT','fi','--d:.8s'); } }
 ]},
-pentago:{ score:'lake', scenes:[
- { place:'Mexico and Guatemala', sub:'The Maya watched the sky and ran the clock on turning wheels.',
-   svg:()=>{ let st=''; [[220,28],[180,26],[144,24],[110,22]].forEach(([w,h],i)=>{ const y=290-[0,28,54,78][i]; st+=G(P(`M${320-w/2} ${y} L${320-w/2+8} ${y-h} L${320+w/2-8} ${y-h} L${320+w/2} ${y} Z`,'f'),'up',`--d:${.2+i*.3}s`); });
-    st+=G(P('M296 190 L296 160 L344 160 L344 190 M290 160 L350 160 L344 152 L296 152 Z','f')+P('M304 152 L304 126 L336 126 L336 152 M312 126 L312 140 M328 126 L328 140','f')+P('M316 190 L316 174 L324 174 L324 190','thin'),'up','--d:1.4s');
-    st+=P('M310 290 L314 212 M330 290 L326 212','thin');
-    let stars=''; [[90,70],[140,110],[200,60],[460,80],[520,120],[580,64],[400,50]].forEach(([x,y],i)=>{ stars+=G(P(`M${x-4} ${y} L${x+4} ${y} M${x} ${y-4} L${x} ${y+4}`,'thin'),'fi',`--d:${1+i*.2}s`); });
-    const tree=(x,h)=>P(`M${x} 290 L${x} ${290-h}`)+P(`M${x-26} ${296-h} C${x-34} ${276-h} ${x-12} ${262-h} ${x} ${270-h} C${x+14} ${258-h} ${x+36} ${278-h} ${x+26} ${296-h} Z`,'g2f');
-    return D('M0 290 L640 290','',0,1.2)+st+tree(80,90)+tree(140,70)+tree(520,84)+tree(590,100)+stars+C(470,110,12,'gd rise'); } },
- { place:'Two counts at once', sub:'A 260-day count and a 365-day year turned together, and lined up only once every 52 years.', note:'Daykeepers still keep the 260-day count today.',
-   svg:()=>G(P(gear(72,10),'f'),'spin','--t:16s','translate(246 182)')+G(P(gear(98,14),'f')+C(0,-82,5,'gf'),'spin','--t:22.4s;--dir:reverse','translate(436 182)')
-     +G(C(0,0,10,'fc'),'','','translate(246 182)')+G(C(0,0,10,'fc'),'','','translate(436 182)')+TX(250,320,'260 DAYS','fi')+TX(436,320,'365 DAYS','fi') },
- { place:'A true zero', sub:'To handle numbers that big, the Maya used a true zero, centuries before Europe had one.',
-   svg:()=>{ const num=(x,v,dl)=>{ let s=''; const bars=Math.floor(v/5), dots=v%5; for(let b=0;b<bars;b++) s+=P(`M${x-26} ${250-b*16} L${x+26} ${250-b*16}`,'thick'); for(let d=0;d<dots;d++) s+=C(x-(dots-1)*8+d*16,250-bars*16-4,4.5,'fc'); return G(s,'up',`--d:${dl}s`); };
-    const shell=G(P('M-30 0 C-30 -22 30 -22 30 0 C30 14 -30 14 -30 0Z','g2f')+P('M-20 -8 C-8 -2 8 -2 20 -8 M-24 2 C-8 8 8 8 24 2','thin')+P('M-30 0 C-16 -6 -6 -12 0 -16','gd'),'up','--d:1.8s','translate(470 240)');
-    return num(150,7,.3)+num(250,13,.7)+num(350,19,1.1)+shell+TX(150,300,'7')+TX(250,300,'13')+TX(350,300,'19')+TX(470,300,'0','fi tg','--d:2s'); } },
- { place:'Sweden · 2005', sub:'In Pentago every move turns a quarter of the board. Don’t play the board you see: play the board after the turn.', note:'Tomas Flodén designed Pentago in 2005. It has no Maya origin: the link is turning cycles.',
-   svg:()=>{ const q=(x,y,c,dl)=>{ let s=P(`M${x} ${y} h108 v108 h-108 Z`,'g2f'); const M=[[0,1,0],[2,1,0],[0,0,2]]; for(let i=0;i<3;i++) for(let j=0;j<3;j++){ const v=(M[(i+c)%3][(j+c)%3]); s+=C(x+18+j*36,y+18+i*36,12,v===1?'fc':v===2?'f':'s thin'); } return s; };
-    return q(204,62,0)+G(q(324,62,1),'turn','--d:2.2s')+q(204,182,2)+q(324,182,0)+D('M444 70 C470 90 470 130 452 156 M452 156 L452 140 M452 156 L438 150','gd thick',1.6,.6); } }
-]},
-notakto:{ score:'dawn', scenes:[
- { place:'Tamil Nadu, South India', sub:'Every dawn in Tamil Nadu, millions of women draw a kolam on the doorstep.',
-   svg:()=>{ const house=P('M380 290 L380 120 L600 120 L600 290','f')+P('M360 124 L620 124 L590 92 L390 92 Z','f')+P('M450 290 L450 170 L530 170 L530 290','f')+P('M440 290 L540 290 L546 300 L434 300 Z','g2f');
-    let dots=''; for(let i=0;i<5;i++) for(let j=0;j<2;j++) dots+=C(170+i*22,312+j*12,2,'fc fi',`--d:${1.2+i*.12}s`);
-    return D('M0 290 L640 290','',0,1.2)+G(house,'up','--d:.2s')+C(150,110,22,'gd rise')+D('M178 312 C192 300 206 324 222 312 C236 300 250 324 262 312','thin',2.2,1.6)
-     +fig({x:280,y:300,pose:'sit',kind:'saree',hair:'bun',arm:'reach',flip:1,c:'up',st:'--d:.6s'})+dots+birds(60,70,.4); } },
- { place:'A kolam', sub:'A grid of rice-flour dots, wrapped in one looping line.',
-   svg:()=>{ const m=mirror(4,5,25,220,55); return G(m.dots,'fi','')+D(m.d,'thick',.6,5.2)+C(345,180,4.5,'gf fi','--d:4.6s'); } },
- { place:'Mother to daughter', sub:'Gone by nightfall and drawn again the next day: geometry passed from mother to daughter.', note:'Computer scientists in Chennai have used kolam to study how rules make patterns.',
-   svg:()=>{ const m=mirror(3,2,14,276,270); return D('M0 250 L640 250','',0,1)+G(m.dots,'fi','--d:.4s')+D(m.d,'',.8,3)
-     +fig({x:240,y:262,pose:'sit',kind:'saree',hair:'bun',arm:'reach',c:'up',st:'--d:.3s'})+fig({x:420,y:262,pose:'sit',kind:'saree',hair:'bun',flip:1,s:.75,arm:'reach',c:'up',st:'--d:.5s'})
-     +P('M528 66 C514 72 514 96 528 102 C508 104 498 84 506 72 C510 66 520 62 528 66Z','s'); } },
- { place:'The 2010s', sub:'Notakto is played on grids too. You both draw X, and whoever makes the last line of three loses.', note:'Thane Plambeck and Greg Whitehead named and solved it. It does not come from kolam.',
-   svg:()=>{ let s=''; [[90,0],[250,1],[410,2]].forEach(([x,k])=>{ s+=ttt(x,110,140,'',.2+k*.3);
-      const X=[[[0,0],[1,1],[2,2]],[[0,2],[1,0]],[[2,0],[0,1],[1,2]]][k]; X.forEach(([i,j],n)=>{ s+=G(xo(x+23+j*47,133+i*47,12,0,'thick'),'fi',`--d:${1.2+k*.3+n*.3}s`); });
-      if(k===0) s+=D(`M${x+10} 120 L${x+130} 240`,'gd thick',3,.6); });
-    return s+TX(160,286,'DEAD','fi','--d:3.4s'); } }
-]},
-'toot-otto':{ score:'chant', scenes:[
- { place:'India', sub:'For 3,000 years, Vedic reciters kept their texts perfect without writing them down.', note:'UNESCO lists Vedic chanting as world heritage.',
-   svg:()=>{ const tree=P('M540 290 L540 140 M540 200 L516 170 M540 180 L566 150')+P('M478 146 C466 106 514 76 544 94 C570 70 630 96 616 138 C606 160 494 168 478 146 Z','g2f');
-    let waves=''; for(let i=0;i<3;i++) waves+=D(`M${200+i*12} ${190-i*14} C${220+i*12} ${176-i*14} ${220+i*12} ${204+i*14} ${200+i*12} ${190+i*14}`,'s',.8+i*.3,.8);
-    return D('M0 290 L640 290','',0,1.2)+G(tree,'up','--d:.2s')+fig({x:150,y:296,pose:'sit',kind:'dhoti',hair:'bun',arm:'reach',c:'up',st:'--d:.4s'})+waves
-     +fig({x:300,y:300,pose:'sit',kind:'dhoti',hair:'short',flip:1,s:.8,c:'up',st:'--d:.6s'})+fig({x:370,y:300,pose:'sit',kind:'dhoti',hair:'short',flip:1,s:.8,c:'up',st:'--d:.7s'})+fig({x:440,y:300,pose:'sit',kind:'dhoti',hair:'bun',flip:1,s:.8,c:'up',st:'--d:.8s'})
-     +G(G(P('M80 300 C72 286 76 274 84 264 C90 276 94 288 86 300Z','gf'),'fl','')+P('M64 300 L104 300','thin'),'fi','--d:.4s'); } },
- { place:'Forwards and backwards', sub:'They chanted forwards, then backwards, then in pairs and loops, so one wrong syllable stuck out at once.',
-   svg:()=>{ const W=['A','B','C','D']; let s=''; W.forEach((w,i)=>{ s+=G(C(170+i*100,110,24,'f')+TX(170+i*100,118,w,'tbig'),'up',`--d:${.2+i*.15}s`); });
-    const row=(y,seq,dl)=>seq.map((w,i)=>G(TX(200+i*48,y,w,'tmid'+(i>=2&&i<=3?' tg':'')),'fi',`--d:${dl+i*.12}s`)).join('');
-    return s+row(196,['A','B','B','A','A','B'],1.2)+row(236,['B','C','C','B','B','C'],2.2)+row(276,['C','D','D','C','C','D'],3.2)
-     +D('M140 150 L460 150 M450 144 L460 150 L450 156','s',1,.6)+TX(320,330,'EACH PAIR SAID FORWARDS, BACKWARDS, FORWARDS','fi','--d:4s'); } },
- { place:'Rāghavayādavīyam · c. 1650', sub:'One Sanskrit poem tells one epic read forwards, and another read backwards.',
-   svg:()=>{ let script=''; for(let r=0;r<3;r++){ let d=`M120 ${170+r*16}`; for(let x=0;x<400;x+=12) d+=` q3 -6 6 0 q3 5 6 0`; script+=D(d,'thin',.4+r*.4,1.4); }
-    return P('M100 150 L540 150 C556 150 556 222 540 222 L100 222 C84 222 84 150 100 150Z','g2f')+script
-     +D('M120 112 L500 112 M490 104 L500 112 L490 120','thick',2,.8)+TX(310,98,'READ THIS WAY: RĀMA’S STORY','fi','--d:2.2s')
-     +D('M520 262 L140 262 M150 254 L140 262 L150 270','gd thick',3.2,.8)+TX(330,292,'READ BACK: KṚṢṆA’S STORY','fi tg','--d:3.4s'); } },
- { place:'Today', sub:'TOOT and OTTO read both ways too, so read every gap from both sides.', note:'Toot and Otto is a modern letter game. It has no Indian origin: the link is reading both ways.',
-   svg:()=>{ const G6=[['','','','','',''],['','O','','','',''],['T','T','O','','',''],['O','T','O','O','','']]; let s='';
-    for(let r=0;r<4;r++) for(let c=0;c<6;c++){ const x=200+c*48, y=118+r*48; s+=P(`M${x} ${y} h44 v44 h-44 Z`,'f'); if(G6[r][c]) s+=G(TX(x+22,y+31,G6[r][c],'tbig'),'fi',`--d:${.3+(r*6+c)*.04}s`); }
-    s+=G(TX(414,293,'T','tbig tg'),'up','--d:2s')+D('M252 303 L436 303','gd thick',2.6,.8)+TX(320,346,'T O O T READS THE SAME BOTH WAYS','fi','--d:3.2s');
-    return s; } }
-]},
 chomp:{ score:'lake', scenes:[
  { place:'Mesoamerica', sub:'People in Mesoamerica were brewing cacao more than 3,500 years ago.',
    svg:()=>{ const pod=(x,y,r)=>G(P(`M0 -16 C10 -14 12 10 0 18 C-12 10 -10 -14 0 -16Z`,'f')+P('M0 -14 L0 16 M-5 -10 C-7 0 -6 10 -3 14 M5 -10 C7 0 6 10 3 14','thin'),'','',`translate(${x} ${y}) rotate(${r})`);

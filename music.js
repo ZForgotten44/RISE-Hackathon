@@ -49,7 +49,7 @@
   const inGame=()=>keyOf(location.pathname)!==null;
   /* the strategy and game-theory pages (shared.js's 'strategy' and 'stories' tags; listed here because this file loads
      before shared.js) */
-  const STRATEGY=new Set(['gold-coin','nim','chomp','4x4-tic-tac-toe','3d-tic-tac-toe','recursive-tic-tac-toe','notakto','sim','pentago','toot-otto','connect-four','quarto','domineering','last-message','crowded-room','take-two','can-you-force-it']);
+  const STRATEGY=new Set(['gold-coin','nim','chomp','4x4-tic-tac-toe','3d-tic-tac-toe','recursive-tic-tac-toe','sim','connect-four','quarto','domineering','last-message','crowded-room','take-two','can-you-force-it']);
   const PINNED={home:0,arcade:3,strategy:2};                     // file indexes: zfgames-1, zfgames-4, zfgames-3
   /* where a path's music belongs: {key, file}. key is what "entering somewhere new" is compared on (all strategy
      pages share one, so moving between them never restarts anything); file is the pinned file, or null for a game

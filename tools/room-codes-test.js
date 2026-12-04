@@ -17,7 +17,7 @@ function client() {
     c.waiters.push(m => { if (pred(m)) { clearTimeout(t); res(m); return true; } return false; }); ws.send(JSON.stringify(msg)); });
   c.open = new Promise(r => ws.on('open', r)); return c;
 }
-const FRIEND_GAMES = ['nim', 'domineering', 'pentago', 'notakto', 'toot', 'sim', 'gold', 'ult'];
+const FRIEND_GAMES = ['nim', 'domineering', 'sim', 'gold', 'ult'];
 const BOARD = { nim: { piles: ['1', '3', '5'] }, domineering: { rows: 5, cols: 5 }, gold: { n: 11, pens: [1, 3], gold: 6 } };   // the rest have defaults
 const PARTY_GAMES = ['quack', 'explain', 'duckoff', 'wrongpond', 'normal', 'court', 'mafia'];
 const spaced = c => c.toLowerCase().split('').join(' ');

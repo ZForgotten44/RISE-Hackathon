@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* server/room-server.js — the authoritative server for "Online friend" rooms (Nim, Pentago, Notakto, TOOT & OTTO, Sim, The Gold Coin, Recursive Tic-Tac-Toe).
+/* server/room-server.js — the authoritative server for "Online friend" rooms (Nim, Sim, The Gold Coin, Recursive Tic-Tac-Toe).
    Run locally:  node server/room-server.js [port]        (default 8787, or $PORT)
    The browser never decides who won or whether a move is legal; every one of those checks happens here, and only the
    accepted result is ever sent back. Rooms live in memory in this one process — enough for a first version and for a
@@ -80,128 +80,6 @@ const NimRules = {
 };
 
 function clampInt(raw, lo, hi, dflt) { const n = parseInt(raw, 10); if (!Number.isFinite(n)) return dflt; return Math.max(lo, Math.min(hi, n)); }
-/* ================= Pentago rules — an independent, from-scratch engine (not the client's engines2.js) =================
-   A turn is two accepted moves: place (mt:'place', into any empty hole) then rotate (mt:'rot', any quadrant either
-   way) — tracked by `state.phase`. A placement win skips the rotation entirely; nextTurn is only consulted when
-   `terminal` is null, so its value while the turn is still open (right after an accepted placement) is the SAME
-   seat, and only flips to the other seat once that seat's rotation is accepted. Marble color is purely cosmetic —
-   the engine only ever reasons in seat numbers, with no fixed orientation. */
-function pgAt(r, c) { return r * 6 + c; }
-const PG_LINES = (() => {
-  const W = [], dirs = [[0, 1], [1, 0], [1, 1], [1, -1]];
-  for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) for (const [dr, dc] of dirs) {
-    const w = []; let ok = true;
-    for (let k = 0; k < 5; k++) { const rr = r + dr * k, cc = c + dc * k; if (rr < 0 || rr > 5 || cc < 0 || cc > 5) { ok = false; break; } w.push(pgAt(rr, cc)); }
-    if (ok) W.push(w);
-  }
-  return W;
-})();
-const PG_QORG = [[0, 0], [0, 3], [3, 0], [3, 3]];
-function pgHasLine(cells, p) { return PG_LINES.some(w => w.every(i => cells[i] === p)); }
-function pgRotate(cells, q, dir) {
-  const out = cells.slice(), [r0, c0] = PG_QORG[q];
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { const [sr, sc] = dir > 0 ? [2 - c, r] : [c, 2 - r]; out[pgAt(r0 + r, c0 + c)] = cells[pgAt(r0 + sr, c0 + sc)]; }
-  return out;
-}
-function pgColorOf(setup, seat) { return seat === 1 ? setup.hostColor : (setup.hostColor === 'w' ? 'b' : 'w'); }
-const pgWireColor = k => k === 'w' ? 'white' : 'black';
-function pgParseSetup(msg) { return { hostColor: msg.color === 'black' ? 'b' : msg.color === 'white' ? 'w' : (Math.random() < 0.5 ? 'w' : 'b'), firstPolicy: firstPolicyOf(msg.first) }; }
-const PentagoRules = {
-  parseCreate(msg) { return pgParseSetup(msg); },
-  parseCustomize(msg) { return pgParseSetup(msg); },
-  initialState() { return { cells: new Array(36).fill(0), phase: 'place' }; },
-  previewFields(setup) { return { hostColor: pgWireColor(setup.hostColor), guestColor: pgWireColor(setup.hostColor === 'w' ? 'b' : 'w') }; },
-  snapshotFields(setup, state) { return { cells: state.cells, phase: state.phase, color: { 1: pgWireColor(pgColorOf(setup, 1)), 2: pgWireColor(pgColorOf(setup, 2)) } }; },
-  undoPlies: 2,
-  canUndo(state) { return state.phase === 'place'; },
-  applyMove(setup, state, seat, msg) {
-    if (state.phase === 'place') {
-      if (msg.mt !== 'place') fail('bad_move', 'Place a marble first.');
-      const cell = msg.cell | 0;
-      if (cell < 0 || cell >= 36) fail('bad_move', 'That square does not exist.');
-      if (state.cells[cell] !== 0) fail('bad_move', 'That hole is already filled.');
-      const cells = state.cells.slice(); cells[cell] = seat;
-      const lastMove = { seat, t: 'place', cell };
-      if (pgHasLine(cells, seat)) return { state: { cells, phase: 'place' }, lastMove, terminal: { winner: seat }, nextTurn: null };
-      return { state: { cells, phase: 'rot' }, lastMove, terminal: null, nextTurn: seat };
-    }
-    if (msg.mt !== 'rot') fail('bad_move', 'Rotate a quadrant first.');
-    const q = msg.q | 0, d = msg.d === -1 ? -1 : 1;
-    if (q < 0 || q > 3) fail('bad_move', 'That quadrant does not exist.');
-    const cells = pgRotate(state.cells, q, d);
-    const lastMove = { seat, t: 'rot', q, d };
-    const w1 = pgHasLine(cells, 1), w2 = pgHasLine(cells, 2);
-    if (w1 && w2) return { state: { cells, phase: 'place' }, lastMove, terminal: { winner: 0 }, nextTurn: null };
-    if (w1) return { state: { cells, phase: 'place' }, lastMove, terminal: { winner: 1 }, nextTurn: null };
-    if (w2) return { state: { cells, phase: 'place' }, lastMove, terminal: { winner: 2 }, nextTurn: null };
-    if (cells.every(v => v !== 0)) return { state: { cells, phase: 'place' }, lastMove, terminal: { winner: 0 }, nextTurn: null };
-    return { state: { cells, phase: 'place' }, lastMove, terminal: null, nextTurn: seat === 1 ? 2 : 1 };
-  },
-};
-
-/* ================= Notakto rules — an independent, from-scratch engine (not the client's engines2.js) =================
-   Everyone plays X, on the number of 3x3 boards agreed at setup (3, 5 or 7). A board closes the instant it holds any
-   of the 8 three-in-a-row masks; the player whose move closes the LAST open board loses (misère, not ordinary tic-tac-toe). */
-const NK_BOARDS = [3, 5, 7];
-const NK_LINES = [0b000000111, 0b000111000, 0b111000000, 0b001001001, 0b010010010, 0b100100100, 0b100010001, 0b001010100];
-const nkHasLine = m => NK_LINES.some(l => (m & l) === l);
-function nkParseSetup(msg) { return { n: NK_BOARDS.includes(msg.boards | 0) ? (msg.boards | 0) : 3, firstPolicy: firstPolicyOf(msg.first) }; }
-const NotaktoRules = {
-  parseCreate(msg) { return nkParseSetup(msg); },
-  parseCustomize(msg) { return nkParseSetup(msg); },
-  initialState(setup) { return { boards: new Array(setup.n).fill(0), closed: new Array(setup.n).fill(false) }; },
-  previewFields(setup) { return { n: setup.n }; },
-  snapshotFields(setup, state) { return { n: setup.n, boards: state.boards, closed: state.closed }; },
-  applyMove(setup, state, seat, msg) {
-    const b = msg.b | 0, c = msg.c | 0;
-    if (b < 0 || b >= setup.n) fail('bad_move', 'That board does not exist.');
-    if (c < 0 || c > 8) fail('bad_move', 'That square does not exist.');
-    if (state.closed[b]) fail('bad_move', 'That board is already closed.');
-    if (state.boards[b] & (1 << c)) fail('bad_move', 'That square is already taken.');
-    const boards = state.boards.slice(), closed = state.closed.slice();
-    boards[b] |= (1 << c);
-    let terminal = null;
-    if (nkHasLine(boards[b])) { closed[b] = true; if (closed.every(Boolean)) terminal = { winner: seat === 1 ? 2 : 1 }; }
-    return { state: { boards, closed }, lastMove: { seat, b, c }, terminal, nextTurn: seat === 1 ? 2 : 1 };
-  },
-};
-
-/* ================= TOOT & OTTO rules — an independent, from-scratch engine (not the client's engines2.js) =================
-   Fixed 4-row by 6-column board (matches the offline game; there is nothing to configure at setup beyond who starts).
-   Whoever's word appears when a drop completes one decides the winner — not whoever made that drop — and both words
-   completing at once is a draw, exactly as the offline rules already work. */
-const TT_R = 4, TT_C = 6;
-const TT_IDX = (r, c) => r * TT_C + c;
-const TT_WIN = (() => { const W = []; for (let r = 0; r < TT_R; r++) for (let c = 0; c < TT_C; c++) for (const [dr, dc] of [[0, 1], [1, 0], [1, 1], [1, -1]]) { const w = []; for (let k = 0; k < 4; k++) { const rr = r + dr * k, cc = c + dc * k; if (rr < 0 || rr >= TT_R || cc < 0 || cc >= TT_C) { w.length = 0; break; } w.push(TT_IDX(rr, cc)); } if (w.length === 4) W.push(w); } return W; })();
-function ttLanding(board, col) { for (let r = TT_R - 1; r >= 0; r--) if (!board[TT_IDX(r, col)]) return r; return -1; }
-function ttScan(board) { const found = { TOOT: [], OTTO: [] }; for (const w of TT_WIN) { const str = w.map(i => board[i] || '.').join(''); if (str === 'TOOT') found.TOOT.push(w); else if (str === 'OTTO') found.OTTO.push(w); } return found; }
-const TootOttoRules = {
-  parseCreate(msg) { return { firstPolicy: firstPolicyOf(msg.first) }; },
-  parseCustomize(msg) { return { firstPolicy: firstPolicyOf(msg.first) }; },
-  initialState() { return { board: new Array(TT_R * TT_C).fill(''), sup: { 1: { T: 6, O: 6 }, 2: { T: 6, O: 6 } }, cells: [], words: [] }; },
-  previewFields() { return { R: TT_R, C: TT_C }; },
-  snapshotFields(setup, state) { return { R: TT_R, C: TT_C, board: state.board, sup: state.sup, cells: state.cells, words: state.words }; },
-  applyMove(setup, state, seat, msg) {
-    const ch = msg.ch === 'O' ? 'O' : (msg.ch === 'T' ? 'T' : null);
-    if (!ch) fail('bad_move', 'Choose T or O.');
-    const col = msg.col | 0;
-    if (col < 0 || col >= TT_C) fail('bad_move', 'That column does not exist.');
-    if (state.sup[seat][ch] <= 0) fail('bad_move', 'You have none of that letter left.');
-    const r = ttLanding(state.board, col);
-    if (r < 0) fail('bad_move', 'That column is full.');
-    const board = state.board.slice(); board[TT_IDX(r, col)] = ch;
-    const sup = { 1: { ...state.sup[1] }, 2: { ...state.sup[2] } }; sup[seat][ch]--;
-    const f = ttScan(board), a = f.TOOT.length > 0, b = f.OTTO.length > 0;
-    let terminal = null, word = a && b ? null : (a ? 'TOOT' : (b ? 'OTTO' : null));
-    let cells = [], words = [];
-    if (a && b) { terminal = { winner: 0 }; words = ['TOOT', 'OTTO']; cells = [...f.TOOT.flat(), ...f.OTTO.flat()]; }
-    else if (a) { terminal = { winner: 1 }; words = ['TOOT']; cells = f.TOOT.flat(); }
-    else if (b) { terminal = { winner: 2 }; words = ['OTTO']; cells = f.OTTO.flat(); }
-    else if (board.every(x => x)) terminal = { winner: 0 };
-    return { state: { board, sup, cells, words }, lastMove: { seat, ch, col, row: r, word }, terminal, nextTurn: seat === 1 ? 2 : 1 };
-  },
-};
-
 /* ================= Sim rules — an independent, from-scratch engine (not the client's shared.js SIM_CORE) =================
    n dots (6 or 7), edges numbered exactly as SIM_CORE.geom does (i<j pairs in that same order, so a client-picked edge
    index always means the same edge here). Completing your OWN monochromatic triangle loses in classic Sim; the
@@ -329,7 +207,7 @@ const UltRules = {
   },
 };
 
-const RULES = { nim: NimRules, pentago: PentagoRules, notakto: NotaktoRules, toot: TootOttoRules, sim: SimRules, gold: GoldCoinRules, ult: UltRules };
+const RULES = { nim: NimRules, sim: SimRules, gold: GoldCoinRules, ult: UltRules };
 
 class Room {
   constructor(game, hostNickname, setup) {

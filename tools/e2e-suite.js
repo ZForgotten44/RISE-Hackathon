@@ -17,10 +17,7 @@ window.__suite=async function(slug){
  else if(S==='chomp'){ ck(document.querySelector('#cBoard button.tile')); await sleep(300); const c=[...document.querySelectorAll('#cSelPanel button')].find(b=>b.textContent==='confirm'); if(c) c.click(); }
  else if(S==='quarto'){ ck(document.querySelector('#gxBoard .qz-pc:not(:disabled)')); }
  else if(S==='sim'){ ck(document.querySelector('#gxBoard .hit')); }
- else if(S==='pentago'){ ck(document.querySelector('#gxBoard .pgcell')); }
- else if(S==='toot-otto'){ ck(document.querySelector('#gxBoard .tt-cell.hit')); }
  else if(S==='domineering'){ ck(document.querySelector('#gxBoard .dmhit[tabindex="0"]')); }
- else if(S==='notakto'){ ck(document.querySelector('#gxBoard .c[tabindex]')); }
  else if(S==='crowded-room'){ ck($('crGo')); }
  else if(S==='last-message'){ ck($('lmSend')); }
  else if(S==='gold-coin'){ const c=document.querySelector('#gxBoard .coin[tabindex]'); c.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0,pointerType:'mouse'})); c.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,button:0,pointerType:'mouse'})); await sleep(50); const d=[...document.querySelectorAll('#gxBoard .dest')].find(x=>x.style.display!=='none'); if(d) ck(d); else document.getElementById('gcTake').click(); }
